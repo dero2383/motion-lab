@@ -1,0 +1,557 @@
+/* ============================================================
+   MOTION LAB — Estilos de escenas
+   ============================================================ */
+
+/* ---------- Capa de escena con safe-area ---------- */
+
+.scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe-t) var(--safe-x) var(--safe-b);
+}
+
+.wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-3);
+}
+
+.wrap--top {
+  justify-content: flex-start;
+}
+
+.display em {
+  font-style: normal;
+  color: var(--res);
+}
+
+.sub em {
+  font-style: normal;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- Hook ---------- */
+
+.hook__accent {
+  width: 96px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--a), var(--acc));
+  box-shadow: 0 0 26px rgba(167, 139, 250, 0.55);
+}
+
+/* ---------- Dataset ---------- */
+
+.dataset {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dsrow {
+  display: grid;
+  grid-template-columns: 18px 92px 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+
+.dsrow__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.dsrow__name {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.dsrow__pairs {
+  font-size: 27px;
+  color: var(--ink-2);
+}
+
+/* ---------- Leyenda de simbolos ---------- */
+
+.keys {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.key {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px;
+  border-left: 2px solid var(--line-2);
+}
+
+.key__sym {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--acc);
+}
+
+.key__txt {
+  font-size: 26px;
+  color: var(--ink-2);
+}
+
+.key__val {
+  font-size: 24px;
+  color: var(--ink);
+}
+
+/* ---------- Calculo ---------- */
+
+.calc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calc__line {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  padding: 14px 22px;
+  border-left: 2px solid var(--line);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.035), transparent 70%);
+  letter-spacing: -0.01em;
+}
+
+.calc__line--hi {
+  color: var(--res);
+  border-left-color: var(--res);
+  background: linear-gradient(90deg, var(--res-soft), transparent 70%);
+}
+
+.calc__tex {
+  font-size: 1em;
+}
+
+/* ---------- Recap ---------- */
+
+.recap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.recap__row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 26px;
+  border-left: 3px solid var(--rc, var(--res));
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 72%);
+  border-radius: 0 16px 16px 0;
+}
+
+.recap__k {
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.recap__v {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---------- Outro ---------- */
+
+.outro__badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 14px 24px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ---------- Plano ---------- */
+
+.plane-layer {
+  pointer-events: none;
+}
+
+.plane__svg {
+  position: absolute;
+  inset: 0;
+}
+
+.body-label,
+.body-sub,
+.vec-label,
+.plane__tick,
+.plane__origin {
+  paint-order: stroke;
+  stroke: rgba(5, 6, 10, 0.88);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+.vec-label {
+  stroke-width: 8px;
+}
+
+/* ---------- Triangulo de suma ---------- */
+
+.sum-layer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe-t) var(--safe-x) var(--safe-b);
+  background: radial-gradient(70% 50% at 50% 50%, rgba(5, 6, 10, 0.86), rgba(5, 6, 10, 0.97));
+}
+
+.sum {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-3);
+}
+
+.sum__panel {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.022);
+  padding: 10px;
+}
+
+.sum__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sum__note {
+  font-size: 25px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.sum__note b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Ficha de resultado ---------- */
+
+.result-layer {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--safe-x) var(--safe-b);
+  pointer-events: none;
+}
+
+.result-layer::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 760px;
+  background: linear-gradient(to top, rgba(5, 6, 10, 0.98) 24%, rgba(5, 6, 10, 0.7) 52%, transparent 100%);
+}
+
+.resultwrap {
+  position: relative;
+  width: 100%;
+}
+
+.result__k {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+
+.result__sub {
+  margin-top: 14px;
+  font-size: 26px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ---------- Anotacion ---------- */
+
+.anno-layer {
+  pointer-events: none;
+}
+
+.anno {
+  position: absolute;
+  max-width: 720px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--an, var(--res));
+  border-radius: 0 18px 18px 0;
+  background: linear-gradient(180deg, rgba(10, 12, 19, 0.96), rgba(10, 12, 19, 0.88));
+  backdrop-filter: blur(10px);
+}
+
+.anno__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--an, var(--res));
+}
+
+.anno__body {
+  font-size: 25px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ---------- Overlay inferior (calculo sobre el plano) ---------- */
+
+.scene--bottom {
+  align-items: flex-end;
+  padding-bottom: var(--safe-b);
+}
+
+.scene--bottom::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 860px;
+  background: linear-gradient(to top, rgba(5, 6, 10, 0.98) 26%, rgba(5, 6, 10, 0.74) 56%, transparent 100%);
+}
+
+/* ---------- Panel de campo vectorial ---------- */
+
+.field-layer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe-t) var(--safe-x) var(--safe-b);
+  background: radial-gradient(72% 52% at 50% 50%, rgba(5, 6, 10, 0.9), rgba(5, 6, 10, 0.98));
+}
+
+.field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-3);
+}
+
+.field__panel {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.022);
+  padding: 8px;
+}
+
+.field__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.field__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legend__item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-left: 3px solid var(--lc);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 72%);
+  border-radius: 0 12px 12px 0;
+}
+
+.legend__key {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--lc);
+}
+
+.legend__val {
+  font-size: 27px;
+  color: var(--ink);
+}
+
+.field__note {
+  font-size: 24px;
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+
+/* ---------- Caida desde el infinito (trabajo) ---------- */
+
+.fall-layer {
+  pointer-events: none;
+}
+
+.fall__svg {
+  position: absolute;
+  inset: 0;
+}
+
+.fall__guide {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 2;
+  stroke-dasharray: 10 16;
+}
+
+.fall__path {
+  fill: none;
+  stroke: var(--fb, #f2f6ff);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.fall__glow {
+  fill: var(--fb, #f2f6ff);
+  opacity: 0.13;
+}
+
+.fall__ball {
+  fill: var(--fb, #f2f6ff);
+}
+
+.fall__panel {
+  position: absolute;
+  left: var(--safe-x);
+  right: var(--safe-x);
+  top: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(10, 12, 19, 0.95), rgba(10, 12, 19, 0.86));
+  backdrop-filter: blur(10px);
+}
+
+.fall__head {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fall__target {
+  fill: none;
+  stroke: var(--res);
+  stroke-width: 2;
+  opacity: 0.75;
+}
+
+.fall__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.fall__k {
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.fall__v {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fall__v--hi {
+  color: var(--res);
+}
+
+/* ---------- Escenas conceptuales (inverso del cuadrado, lineas de campo) ---------- */
+
+.concept-layer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe-t) var(--safe-x) var(--safe-b);
+  background: radial-gradient(72% 52% at 50% 50%, rgba(5, 6, 10, 0.9), rgba(5, 6, 10, 0.98));
+}
+
+.concept {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-3);
+}
+
+.concept__panel {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.022);
+  padding: 8px;
+}
+
+.concept__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.concept__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.concept__note {
+  font-size: 24px;
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+
+.concept__note b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.vec.fieldline {
+  opacity: 0.75;
+}
+
+.sim__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* ---------- Velo para escenas que se superponen al plano ---------- */
+
+.scene--scrim {
+  background: radial-gradient(78% 58% at 50% 46%, rgba(5, 6, 10, 0.94), rgba(5, 6, 10, 0.99));
+}
